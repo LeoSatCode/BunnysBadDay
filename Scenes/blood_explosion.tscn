@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://da35qpj7xy2a2"]
+
+[ext_resource type="Script" uid="uid://mcpghc0xuwgg" path="res://Scripts/VFX/blood_explosion.gd" id="1_rvryu"]
+[ext_resource type="AudioStream" uid="uid://cgjac2030wvf" path="res://Assets/Audio/SFX/explosion.mp3" id="2_1q72h"]
+
+[sub_resource type="Gradient" id="Gradient_m54eb"]
+colors = PackedColorArray(0.82191056, 2.623126e-06, 7.70092e-07, 1, 0.8784314, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rvryu"]
+gradient = SubResource("Gradient_m54eb")
+
+[sub_resource type="Curve" id="Curve_rvryu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1q72h"]
+curve = SubResource("Curve_rvryu")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1q72h"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 98, 0)
+damping_min = 100.00001
+damping_max = 100.00001
+scale_min = 4.0
+scale_max = 7.0
+scale_curve = SubResource("CurveTexture_1q72h")
+color_ramp = SubResource("GradientTexture1D_rvryu")
+
+[node name="BloodExplosion" type="GPUParticles2D"]
+emitting = false
+amount = 50
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_1q72h")
+script = ExtResource("1_rvryu")
+
+[node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_1q72h")
+autoplay = true
+
+[connection signal="finished" from="." to="." method="_on_finished"]

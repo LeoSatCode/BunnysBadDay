@@ -1,0 +1,34 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://cnqhv0ctvcuhi"]
+
+[ext_resource type="Texture2D" uid="uid://d0hj8fgeufksc" path="res://Assets/Environment/Floor/grass.png" id="1_wbgei"]
+[ext_resource type="Texture2D" uid="uid://c26uey1h2xg4h" path="res://Assets/Environment/Floor/wall.png" id="2_k8iil"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wbgei"]
+vertices = PackedVector2Array(16, 16, -16, 16, -16, -16, 16, -16)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ldg8g"]
+texture = ExtResource("1_wbgei")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_wbgei")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_wbgei"]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qje0f"]
+texture = ExtResource("2_k8iil")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_wbgei")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[resource]
+tile_size = Vector2i(32, 32)
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 1
+navigation_layer_0/layers = 1
+sources/0 = SubResource("TileSetAtlasSource_ldg8g")
+sources/1 = SubResource("TileSetAtlasSource_qje0f")

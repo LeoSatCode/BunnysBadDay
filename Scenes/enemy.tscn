@@ -1,0 +1,135 @@
+[gd_scene load_steps=21 format=3 uid="uid://bi831qdvjiwhd"]
+
+[ext_resource type="Script" uid="uid://bbcksgpmfxulw" path="res://Scripts/Enemy/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://cgsv2pqx1bquu" path="res://Assets/Enemy/Bubbles/bubbles-run/bubble-run1.png" id="2_8uf12"]
+[ext_resource type="AudioStream" uid="uid://dpsletasx8cx2" path="res://Assets/Audio/SFX/bodyhit.mp3" id="3_afpow"]
+[ext_resource type="Texture2D" uid="uid://b1f15h7rxxude" path="res://Assets/Enemy/Bubbles/bubbles-run/bubble-run2.png" id="3_po0sg"]
+[ext_resource type="Texture2D" uid="uid://dsyppijjh8dww" path="res://Assets/Enemy/Bubbles/bubbles-run/bubble-run3.png" id="4_haro7"]
+[ext_resource type="Texture2D" uid="uid://dy8ilyh7vugm" path="res://Assets/Enemy/Bubbles/bubbles-run/bubble-run4.png" id="5_56vhr"]
+[ext_resource type="Texture2D" uid="uid://b8xgccnl20stg" path="res://Assets/Enemy/Bubbles/bubbles-run/bubble-run5.png" id="6_ta2yt"]
+[ext_resource type="Texture2D" uid="uid://og6y6b7peh8d" path="res://Assets/Enemy/Bubbles/bubble-snoose/bubble-idle1.png" id="7_po0sg"]
+[ext_resource type="Texture2D" uid="uid://c6qwves3f1u0y" path="res://Assets/Enemy/Bubbles/bubble-snoose/bubble-idle2.png" id="8_haro7"]
+[ext_resource type="Texture2D" uid="uid://3l82wthjxbcr" path="res://Assets/Enemy/Bubbles/bubble-snoose/bubble-idle3.png" id="9_56vhr"]
+[ext_resource type="Texture2D" uid="uid://ba2lwgmv4gwe6" path="res://Assets/Enemy/Bubbles/bubble-wake/bubble-wake1.png" id="10_m4x7e"]
+[ext_resource type="Texture2D" uid="uid://cm5efalqpuid5" path="res://Assets/Enemy/Bubbles/bubble-wake/bubble-wake2.png" id="11_vt4ob"]
+[ext_resource type="Texture2D" uid="uid://cd72ufo1os510" path="res://Assets/Enemy/Bubbles/bubble-wake/bubble-wake3.png" id="12_hgeoe"]
+[ext_resource type="Texture2D" uid="uid://c0d0dgqthtudu" path="res://Assets/Enemy/Bubbles/bubble-wake/bubble-wake4.png" id="13_tk7xo"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_m4x7e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1f0kj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8uf12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_po0sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_haro7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_56vhr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ta2yt")
+}],
+"loop": true,
+"name": &"run",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_po0sg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_haro7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_56vhr")
+}],
+"loop": true,
+"name": &"snooze",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_m4x7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vt4ob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_hgeoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_tk7xo")
+}],
+"loop": false,
+"name": &"wake",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vt4ob"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tk7xo"]
+radius = 11.045361
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8uf12"]
+radius = 28.284271
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m4x7e"]
+radius = 200.0
+
+[node name="Enemy" type="CharacterBody2D"]
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_1f0kj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_m4x7e")
+sprite_frames = SubResource("SpriteFrames_1f0kj")
+animation = &"wake"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vt4ob")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 512
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox"]
+visible = false
+shape = SubResource("CircleShape2D_tk7xo")
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_afpow")
+
+[node name="DetonationArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetonationArea"]
+shape = SubResource("CircleShape2D_8uf12")
+
+[node name="ExplosionTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SightArea" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SightArea"]
+polygon = PackedVector2Array(180, 50, 180, -50, 0, 0)
+
+[node name="HearingArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HearingArea"]
+shape = SubResource("CircleShape2D_m4x7e")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+radius = 12.0
+
+[node name="LOS_Raycast" type="RayCast2D" parent="."]
+target_position = Vector2(1000, 0)
